@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be a nonempty closed shift-invariant subset of $\\mathcal A^{\\mathbb Z}$ for a finite discrete alphabet $\\mathcal A$, with left shift $\\sigma(x)_j=x_{j+1}$ and a metric $d$ compatible with the product topology.",
+      "id": "two-sided-domain",
+      "lean_fragment": "letI : MetricSpace (ℤ → A) := PiCountable.metricSpace\n    ∃ X : Subshift A ℤ, X.carrier.Nonempty ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $\\varepsilon>0$ there is $\\delta>0$ such that every sequence $(x_i)_{i\\ge 0}$ in $X$ satisfying $d(\\sigma(x_i),x_{i+1})<\\delta$ for all $i\\ge 0$",
+      "id": "natural-time-pseudo-orbits",
+      "lean_fragment": "∀ ε > 0, ∃ δ > 0, ∀ x : ℕ → Y,\n    (∀ i, dist (f (x i)) (x (i + 1)) < δ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admits a fixed nonempty set $S\\subseteq X$ with $|S|\\le 2$ and $\\operatorname{diam}(S)<\\varepsilon$.",
+      "id": "initial-diameter",
+      "lean_fragment": "∃ S : Finset Y, S.Nonempty ∧ S.card ≤ 2 ∧ Metric.diam (S : Set Y) < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each $i\\ge 0$ one must have $d(x_i,\\sigma^i(S))<\\varepsilon$, where $d(x,B)=\\inf_{b\\in B}d(x,b)$.",
+      "id": "every-time-image-distance",
+      "lean_fragment": "∀ i, Metric.infDist (x i) (f^[i] '' (S : Set Y)) < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the language of nonempty finite words occurring in $X$.",
+      "id": "word-language",
+      "lean_fragment": "w ≠ [] ∧ ∃ x : X.carrier, ∃ t : ℤ, ∀ j : Fin w.length, x.1 (t + (j : ℕ)) = w[j]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a uniform positive integer $M$ such that whenever $n\\ge M$ and $u,v,w\\in\\mathcal B(X)$ satisfy $|w|=n$ and $uw,wv\\in\\mathcal B(X)$",
+      "id": "uniform-common-bridge",
+      "lean_fragment": "∃ M : ℕ, 0 < M ∧ ∀ n : ℕ, M ≤ n → ∀ u v : List A,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is $z\\in\\mathcal B(X)$ with $|z|=n$ and $uzv\\in\\mathcal B(X)$.",
+      "id": "exact-replacement",
+      "lean_fragment": "∃ z : List A, z.length = n ∧ inLanguage X z ∧ inLanguage X (u ++ z ++ v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a subshift over a finite alphabet that has neighborhood 2-shadowing and fails to be of quasi-finite type, in the sense of Definitions 2.1 and 3.5?",
+      "id": "existential-separation",
+      "lean_fragment": "MeddaughStephens53.neighborhoodTwoShadowing (MeddaughStephens53.shiftOne X) ∧\n      ¬ MeddaughStephens53.quasiFiniteType X",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e763fb99a043217048caed266e22ca5e3f187c9",
+  "reading": {
+    "en": {
+      "contribution": "The existential target keeps the fixed tracing set, its initial diameter bound and the exactly equal lengths in the language predicate.",
+      "credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.3 in arXiv:2509.04312v1 on 4 September 2025 and proved the sufficient direction in Theorem 3.7. TrureTuring gives the affirmative binary example in powers_two_return_distance_example at revision 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+      "motivation": "Theorem 3.7 shows that exact-length quasi-finite type suffices for neighborhood two-shadowing. Question 5.3 asks whether the tracing property can occur even when long common bridges cannot always be replaced.",
+      "statement": "Does there exist a subshift over a finite alphabet that has neighborhood 2-shadowing and fails to be of quasi-finite type, in the sense of Definitions 2.1 and 3.5?\n\nLet $X$ be a nonempty closed shift-invariant subset of $\\mathcal A^{\\mathbb Z}$ for a finite discrete alphabet $\\mathcal A$, with left shift $\\sigma(x)_j=x_{j+1}$ and a metric $d$ compatible with the product topology.\n\nNeighborhood 2-shadowing means that for every $\\varepsilon>0$ there is $\\delta>0$ such that every sequence $(x_i)_{i\\ge 0}$ in $X$ satisfying $d(\\sigma(x_i),x_{i+1})<\\delta$ for all $i\\ge 0$ admits a fixed nonempty set $S\\subseteq X$ with $|S|\\le 2$ and $\\operatorname{diam}(S)<\\varepsilon$. At each $i\\ge 0$ one must have $d(x_i,\\sigma^i(S))<\\varepsilon$, where $d(x,B)=\\inf_{b\\in B}d(x,b)$.\n\nWrite $\\mathcal B(X)$ for the language of nonempty finite words occurring in $X$. Quasi-finite type means that there is a uniform positive integer $M$ such that whenever $n\\ge M$ and $u,v,w\\in\\mathcal B(X)$ satisfy $|w|=n$ and $uw,wv\\in\\mathcal B(X)$, there is $z\\in\\mathcal B(X)$ with $|z|=n$ and $uzv\\in\\mathcal B(X)$.\n",
+      "title": "Meddaugh–Stephens Question 5.3 on Neighborhood 2-Shadowing Without Quasi-Finite Type"
+    },
+    "zh": {
+      "contribution": "存在目标保留固定跟踪集合、初始直径上界和语言条件中的严格等长要求。",
+      "credit": "Jonathan Meddaugh 与 Elyssa Stephens 于 2025 年 9 月 4 日在 arXiv:2509.04312v1 提出问题 5.3，并在定理 3.7 证明充分方向。TrureTuring 固定提交 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871 的 powers_two_return_distance_example 给出肯定答案。",
+      "motivation": "定理 3.7 证明等长准有限型蕴含邻域 2-跟踪。问题 5.3 问是否存在具有该跟踪性质却无法总是等长替换足够长共同桥的子移位。",
+      "statement": "是否存在一个有限字母表上的子移位，具有定义 2.1 的邻域 2-跟踪性质，却不满足定义 3.5 的准有限型条件？\n\n设 $\\mathcal A$ 为有限离散字母表，$X$ 为 $\\mathcal A^{\\mathbb Z}$ 中非空、闭且移位不变的子集，左移位为 $\\sigma(x)_j=x_{j+1}$，度量 $d$ 与积拓扑相容。\n\n邻域 2-跟踪是指，对每个 $\\varepsilon>0$，存在 $\\delta>0$，使得对 $X$ 中任意满足 $d(\\sigma(x_i),x_{i+1})<\\delta$（对所有 $i\\ge 0$）的序列 $(x_i)_{i\\ge 0}$，都存在一个固定的非空集合 $S\\subseteq X$，满足 $|S|\\le 2$、$\\operatorname{diam}(S)<\\varepsilon$，且对每个 $i\\ge 0$ 都有 $d(x_i,\\sigma^i(S))<\\varepsilon$。这里 $d(x,B)=\\inf_{b\\in B}d(x,b)$。\n\n记 $\\mathcal B(X)$ 为在 $X$ 中出现的所有非空有限词组成的语言。准有限型是指，存在一个统一的正整数 $M$，使得每当 $n\\ge M$，且 $u,v,w\\in\\mathcal B(X)$ 满足 $|w|=n$ 和 $uw,wv\\in\\mathcal B(X)$ 时，就存在 $z\\in\\mathcal B(X)$，满足 $|z|=n$，且 $uzv\\in\\mathcal B(X)$。",
+      "title": "Meddaugh–Stephens 问题 5.3：具有邻域 2-跟踪的非准有限型子移位"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045307-CA44-MeddaughStephensNeighborhoodTwoShadowing",
+  "review_scope": {
+    "boundary_cases": "A tracing set may be a singleton. An empty set cannot supply a finite source point-to-set distance. A zero QFT threshold can be raised to one, and empty exterior words are handled by using the original bridge. An empty subshift satisfies the QFT implication vacuously.",
+    "correspondence": {
+      "conclusion": "There exists a subshift with neighborhood 2-shadowing that fails exact-length QFT.",
+      "correspondence": "Use the genuine compatible product metric indicated in the frozen manuscript. The printed infimum over disagreeing windows degenerates. Compactness makes two compatible metrics uniformly equivalent, so the pseudo-orbit, initial diameter and trace bounds transfer by shrinking tolerances.",
+      "definitions": "A closed finite-alphabet two-sided subshift is a Mathlib Subshift A ℤ. Finset and infDist encode the tracing condition. Lists and nonempty contiguous occurrences encode the language.",
+      "hypotheses": "Finite discrete alphabet, nonempty subshift, compatible metric, natural-time pseudo-orbits and a positive QFT threshold.",
+      "reviewer": "site-review-ORYpTYkMgoZVYs7VVN3vVPwvQz89U9HQYoPxunv5-2s",
+      "scope": "The complete existential Question 5.3 with the source's two-sided convention. A separate forward-only assertion would require its own formal argument.",
+      "source_statement": "Meddaugh–Stephens, arXiv:2509.04312v1, Section 5, Question 5.3, p. 11. Definitions 2.1 and 3.5 occur on pp. 2 and 7."
+    },
+    "dependencies": "Frozen target uses Mathlib only. The independently checked solution imports PowersTwoReturnDistances at the fixed TrureTuring revision and adapts its word convention to the frozen target.",
+    "domains": "Configurations have integer coordinates. Time is natural including zero. Lists encode nonempty finite words, and the common and replacement bridges have length n.",
+    "nonvacuity": "The pinned binary subshift contains singleton supports. For each positive candidate threshold the words 10^H, 0^n and 1 give an actual common bridge, while the adjacent allowed return distances H and 2H rule out every replacement of length n.",
+    "preparer": "site-publication-2e763fb99a043217048caed266e22ca5e3f187c9",
+    "reviewer": "site-review-ORYpTYkMgoZVYs7VVN3vVPwvQz89U9HQYoPxunv5-2s",
+    "source_sha256": "db41295173ae581eff72de7443bcba70f92cd64a08fff880915e8238393381cc",
+    "target_digest": "7d81ccb4a7a0090e4b509fee9a1a8a02383be4b6f324ef1ba1bbe3156b4c8730"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan Meddaugh",
+      "Elyssa Stephens"
+    ],
+    "locator": "Section 5, Question 5.3. Definitions 2.1 and 3.5.",
+    "path": "README.md",
+    "prior_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.3 in arXiv:2509.04312v1. Their Theorem 3.7 proves that quasi-finite type implies neighborhood 2-shadowing. TrureTuring gives an affirmative answer to Question 5.3 via D5.S1.Dynamics.Shadowing.powers_two_return_distance_example at revision 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+    "revision": "2e763fb99a043217048caed266e22ca5e3f187c9",
+    "sha256": "db41295173ae581eff72de7443bcba70f92cd64a08fff880915e8238393381cc"
+  },
+  "source_digest": "db41295173ae581eff72de7443bcba70f92cd64a08fff880915e8238393381cc",
+  "sources": {
+    "README.md": {
+      "sha256": "db41295173ae581eff72de7443bcba70f92cd64a08fff880915e8238393381cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Dynamics.SymbolicDynamics.Basic\nimport Mathlib.Topology.MetricSpace.PiNat\nimport Mathlib.Topology.MetricSpace.HausdorffDistance\n\nopen Function SymbolicDynamics.FullShift\n\n/-- The restriction of the left shift to a closed, integer-shift-invariant set. -/\ndef MeddaughStephens53.shiftOne {A : Type} [TopologicalSpace A]\n    (X : Subshift A ℤ) (x : X.carrier) : X.carrier :=\n  ⟨shift 1 x.1, X.mapsTo 1 x.2⟩\n\n/-- Definition 2.1, with natural-time pseudo-orbits and distance to a finite image set. -/\ndef MeddaughStephens53.neighborhoodTwoShadowing {Y : Type} [MetricSpace Y]\n    (f : Y → Y) : Prop :=\n  ∀ ε > 0, ∃ δ > 0, ∀ x : ℕ → Y,\n    (∀ i, dist (f (x i)) (x (i + 1)) < δ) →\n    ∃ S : Finset Y, S.Nonempty ∧ S.card ≤ 2 ∧ Metric.diam (S : Set Y) < ε ∧\n      ∀ i, Metric.infDist (x i) (f^[i] '' (S : Set Y)) < ε\n\n/-- A nonempty finite word occurring in a subshift point. -/\ndef MeddaughStephens53.inLanguage {A : Type} [TopologicalSpace A]\n    (X : Subshift A ℤ) (w : List A) : Prop :=\n  w ≠ [] ∧ ∃ x : X.carrier, ∃ t : ℤ, ∀ j : Fin w.length, x.1 (t + (j : ℕ)) = w[j]\n\n/-- Definition 3.5, with both bridges of the same length. -/\ndef MeddaughStephens53.quasiFiniteType {A : Type} [TopologicalSpace A]\n    (X : Subshift A ℤ) : Prop :=\n  ∃ M : ℕ, 0 < M ∧ ∀ n : ℕ, M ≤ n → ∀ u v : List A,\n    inLanguage X u → inLanguage X v →\n    (∃ w : List A, w.length = n ∧ inLanguage X w ∧\n      inLanguage X (u ++ w) ∧ inLanguage X (w ++ v)) →\n    ∃ z : List A, z.length = n ∧ inLanguage X z ∧ inLanguage X (u ++ z ++ v)\n\n/-- Meddaugh–Stephens, arXiv:2509.04312v1, Question 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (A : Type) (_ : Fintype A) (d : MetricSpace A),\n    letI : MetricSpace A := d\n    letI : MetricSpace (ℤ → A) := PiCountable.metricSpace\n    ∃ X : Subshift A ℤ, X.carrier.Nonempty ∧\n      MeddaughStephens53.neighborhoodTwoShadowing (MeddaughStephens53.shiftOne X) ∧\n      ¬ MeddaughStephens53.quasiFiniteType X\n",
+    "state": "preparing",
+    "target_digest": "7d81ccb4a7a0090e4b509fee9a1a8a02383be4b6f324ef1ba1bbe3156b4c8730"
+  },
+  "target_id": "proposition"
+}

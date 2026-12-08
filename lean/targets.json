@@ -24,6 +24,30 @@
           "value": "此题检验能否由至多两个初始位置相近的点跟踪每条伪轨道，推出如下语言拼接性质：每条足够长的共同桥接词都能换成严格等长的合法桥接词。"
         }
       },
+      "review": {
+        "boundary_cases": "A tracing set may be a singleton. An empty set cannot supply a finite source point-to-set distance. A zero QFT threshold can be raised to one, and empty exterior words are handled by using the original bridge. An empty subshift satisfies the QFT implication vacuously.",
+        "correspondence": {
+          "conclusion": "There exists a subshift with neighborhood 2-shadowing that fails exact-length QFT.",
+          "correspondence": "Use the genuine compatible product metric indicated in the frozen manuscript. The printed infimum over disagreeing windows degenerates. Compactness makes two compatible metrics uniformly equivalent, so the pseudo-orbit, initial diameter and trace bounds transfer by shrinking tolerances.",
+          "definitions": "A closed finite-alphabet two-sided subshift is a Mathlib Subshift A ℤ. Finset and infDist encode the tracing condition. Lists and nonempty contiguous occurrences encode the language.",
+          "hypotheses": "Finite discrete alphabet, nonempty subshift, compatible metric, natural-time pseudo-orbits and a positive QFT threshold.",
+          "reviewer": "site-review-ORYpTYkMgoZVYs7VVN3vVPwvQz89U9HQYoPxunv5-2s",
+          "scope": "The complete existential Question 5.3 with the source's two-sided convention. A separate forward-only assertion would require its own formal argument.",
+          "source_statement": "Meddaugh–Stephens, arXiv:2509.04312v1, Section 5, Question 5.3, p. 11. Definitions 2.1 and 3.5 occur on pp. 2 and 7."
+        },
+        "dependencies": "Frozen target uses Mathlib only. The independently checked solution imports PowersTwoReturnDistances at the fixed TrureTuring revision and adapts its word convention to the frozen target.",
+        "domains": "Configurations have integer coordinates. Time is natural including zero. Lists encode nonempty finite words, and the common and replacement bridges have length n.",
+        "evidence": {
+          "audit_sha256": "8f00a6149afc3e219a9ccff2d6ebf950c90fcf23eee41cafd81b77a855851435",
+          "owner_pull_request": 1,
+          "proposal_sha256": "23c6491405b3bc4806cdb2d474b6a0afc79b7fe973bacb407b0eaf6be826f80e"
+        },
+        "nonvacuity": "The pinned binary subshift contains singleton supports. For each positive candidate threshold the words 10^H, 0^n and 1 give an actual common bridge, while the adjacent allowed return distances H and 2H rule out every replacement of length n.",
+        "preparer": "site-publication-2e763fb99a043217048caed266e22ca5e3f187c9",
+        "reviewer": "site-review-ORYpTYkMgoZVYs7VVN3vVPwvQz89U9HQYoPxunv5-2s",
+        "source_sha256": "db41295173ae581eff72de7443bcba70f92cd64a08fff880915e8238393381cc",
+        "target_digest": "7d81ccb4a7a0090e4b509fee9a1a8a02383be4b6f324ef1ba1bbe3156b4c8730"
+      },
       "source": {
         "authors": [
           "Jonathan Meddaugh",
@@ -35,7 +59,7 @@
         "revision": "2e763fb99a043217048caed266e22ca5e3f187c9",
         "sha256": "db41295173ae581eff72de7443bcba70f92cd64a08fff880915e8238393381cc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d81ccb4a7a0090e4b509fee9a1a8a02383be4b6f324ef1ba1bbe3156b4c8730"
     }
   }
