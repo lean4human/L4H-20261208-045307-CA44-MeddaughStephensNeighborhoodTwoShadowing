@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045307-CA44-MeddaughStephensNeighborhoodTwoShadowing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a subshift over a finite alphabet that has neighborhood 2-shadowing and fails to be of quasi-finite type, in the sense of Definitions 2.1 and 3.5?\n\nLet $X$ be a nonempty closed shift-invariant subset of $\\mathcal A^{\\mathbb Z}$ for a finite discrete alphabet $\\mathcal A$, with left shift $\\sigma(x)_j=x_{j+1}$ and a metric $d$ compatible with the product topology.\n\nNeighborhood 2-shadowing means that for every $\\varepsilon>0$ there is $\\delta>0$ such that every sequence $(x_i)_{i\\ge 0}$ in $X$ satisfying $d(\\sigma(x_i),x_{i+1})<\\delta$ for all $i\\ge 0$ admits a fixed nonempty set $S\\subseteq X$ with $|S|\\le 2$ and $\\operatorname{diam}(S)<\\varepsilon$. At each $i\\ge 0$ one must have $d(x_i,\\sigma^i(S))<\\varepsilon$, where $d(x,B)=\\inf_{b\\in B}d(x,b)$.\n\nWrite $\\mathcal B(X)$ for the language of nonempty finite words occurring in $X$. Quasi-finite type means that there is a uniform positive integer $M$ such that whenever $n\\ge M$ and $u,v,w\\in\\mathcal B(X)$ satisfy $|w|=n$ and $uw,wv\\in\\mathcal B(X)$, there is $z\\in\\mathcal B(X)$ with $|z|=n$ and $uzv\\in\\mathcal B(X)$.\n",
+          "title": "Meddaugh–Stephens Question 5.3 on Neighborhood 2-Shadowing Without Quasi-Finite Type",
+          "value": "This asks whether tracing each pseudo-orbit by an initially small set of at most two points forces the ability to replace any sufficiently long common bridge with a legal bridge of exactly the same length."
+        },
+        "zh": {
+          "statement": "是否存在一个有限字母表上的子移位，具有定义 2.1 的邻域 2-跟踪性质，却不满足定义 3.5 的准有限型条件？\n\n设 $\\mathcal A$ 为有限离散字母表，$X$ 为 $\\mathcal A^{\\mathbb Z}$ 中非空、闭且移位不变的子集，左移位为 $\\sigma(x)_j=x_{j+1}$，度量 $d$ 与积拓扑相容。\n\n邻域 2-跟踪是指，对每个 $\\varepsilon>0$，存在 $\\delta>0$，使得对 $X$ 中任意满足 $d(\\sigma(x_i),x_{i+1})<\\delta$（对所有 $i\\ge 0$）的序列 $(x_i)_{i\\ge 0}$，都存在一个固定的非空集合 $S\\subseteq X$，满足 $|S|\\le 2$、$\\operatorname{diam}(S)<\\varepsilon$，且对每个 $i\\ge 0$ 都有 $d(x_i,\\sigma^i(S))<\\varepsilon$。这里 $d(x,B)=\\inf_{b\\in B}d(x,b)$。\n\n记 $\\mathcal B(X)$ 为在 $X$ 中出现的所有非空有限词组成的语言。准有限型是指，存在一个统一的正整数 $M$，使得每当 $n\\ge M$，且 $u,v,w\\in\\mathcal B(X)$ 满足 $|w|=n$ 和 $uw,wv\\in\\mathcal B(X)$ 时，就存在 $z\\in\\mathcal B(X)$，满足 $|z|=n$，且 $uzv\\in\\mathcal B(X)$。",
+          "title": "Meddaugh–Stephens 问题 5.3：具有邻域 2-跟踪的非准有限型子移位",
+          "value": "此题检验能否由至多两个初始位置相近的点跟踪每条伪轨道，推出如下语言拼接性质：每条足够长的共同桥接词都能换成严格等长的合法桥接词。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan Meddaugh",
+          "Elyssa Stephens"
+        ],
+        "locator": "Section 5, Question 5.3. Definitions 2.1 and 3.5.",
+        "path": "README.md",
+        "prior_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.3 in arXiv:2509.04312v1. Their Theorem 3.7 proves that quasi-finite type implies neighborhood 2-shadowing. TrureTuring gives an affirmative answer to Question 5.3 via D5.S1.Dynamics.Shadowing.powers_two_return_distance_example at revision 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871.",
+        "revision": "2e763fb99a043217048caed266e22ca5e3f187c9",
+        "sha256": "db41295173ae581eff72de7443bcba70f92cd64a08fff880915e8238393381cc"
+      },
+      "state": "preparing",
+      "target_digest": "7d81ccb4a7a0090e4b509fee9a1a8a02383be4b6f324ef1ba1bbe3156b4c8730"
+    }
+  }
 }
