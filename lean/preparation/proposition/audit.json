@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-symbol example is a legitimate subshift. The empty carrier has vacuous QFT and cannot witness Question 5.3.",
+      "clause": "two-sided-domain",
+      "conclusion": "The restriction is a continuous map on a compact metric space.",
+      "definitions": "A finite metric alphabet is discrete. Mathlib Subshift is closed and stable under all integer shifts. The shift by 1 evaluates x at j+1.",
+      "dependencies": "Mathlib FullShift.Subshift, shift and PiCountable.metricSpace.",
+      "hypotheses": "Finite alphabet, nonempty closed invariant carrier and a genuine compatible metric.",
+      "nonvacuity": "The fixed proof uses a binary alphabet and a singleton support point in the return-distance subshift.",
+      "quantifiers": "The alphabet, its metric and a nonempty two-sided subshift are existential. Coordinates are integers.",
+      "scope_and_credit": "Section 2 uses the two-sided full shift first and also introduces forward shifts. A two-sided witness suffices for the existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero and the step from zero to one are included.",
+      "clause": "natural-time-pseudo-orbits",
+      "conclusion": "The following tracing-set claim applies to every qualifying sequence.",
+      "definitions": "The restriction of shift by 1 is f. Its step error is measured in the inherited metric.",
+      "dependencies": "Mathlib metric space and Function iteration.",
+      "hypotheses": "All adjacent step errors satisfy a strict bound.",
+      "nonvacuity": "Every genuine orbit supplies a qualifying sequence for each δ > 0.",
+      "quantifiers": "Each positive ε admits one positive δ. That δ must work for every infinite natural-time pseudo-orbit.",
+      "scope_and_credit": "Section 2 and Definition 2.1 use ω including zero, even on a two-sided subshift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is admissible. The set may contain two distinct points and no later diameter condition is imposed.",
+      "clause": "initial-diameter",
+      "conclusion": "The same set supplies the points traced at all times.",
+      "definitions": "Finset cardinality bounds the number of distinct initial points. Its coercion to Set gives the metric diameter.",
+      "dependencies": "Mathlib Finset, Set coercion and Metric.diam.",
+      "hypotheses": "The set has one or two points with initial diameter strictly below ε.",
+      "nonvacuity": "The fixed proof constructs two points that agree on an initial observation window.",
+      "quantifiers": "One finite set is chosen per pseudo-orbit before the time quantifier.",
+      "scope_and_credit": "This is the extra condition of Meddaugh–Stephens Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i=0 the image is S. Distinct points in S can coalesce in the image of a general map.",
+      "clause": "every-time-image-distance",
+      "conclusion": "The realizing point in S can vary with time.",
+      "definitions": "The image of S under the i-fold iterate is nonempty and finite, so its infimum distance is a minimum.",
+      "dependencies": "Mathlib Function.iterate, Set.image and Metric.infDist.",
+      "hypotheses": "Strict distance below ε, involving the time-i pseudo-orbit point and the time-i image.",
+      "nonvacuity": "Each of the two tracers supplied by the fixed proof covers the observation windows assigned to it.",
+      "quantifiers": "All natural times are required for the one chosen S.",
+      "scope_and_credit": "Definition 2.1 asks for distance to the image set at every time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The start can be negative. A word of length one is allowed.",
+      "clause": "word-language",
+      "conclusion": "The occurrence condition is exactly membership in the source language.",
+      "definitions": "Lists encode finite words and indexing enumerates contiguous coordinates t+j.",
+      "dependencies": "Mathlib FullShift.Subshift, List and Fin.",
+      "hypotheses": "The word is nonempty and occurs in a member of the carrier.",
+      "nonvacuity": "The binary witness contains singleton supports and the all-zero point, so the words used in the obstruction occur.",
+      "quantifiers": "For each word, some subshift point and some integer start realize every letter.",
+      "scope_and_credit": "Section 2 defines words using half-open intervals with i<j and defines the subshift language through occurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each word occurs somewhere and the two occurrences may be in different points.",
+      "clause": "uniform-common-bridge",
+      "conclusion": "These hypotheses trigger the replacement-bridge assertion at that n.",
+      "definitions": "Concatenation to the left and right uses the same w and ordinary list append.",
+      "dependencies": "The next two lines of the frozen Target spell out inLanguage X u, inLanguage X v and the common witness.",
+      "hypotheses": "The witness w has length exactly n and both uw and wv occur.",
+      "nonvacuity": "For every M take n=max(M,1), u=10^H, w=0^n and v=1. Both concatenations occur in singleton-support points.",
+      "quantifiers": "One positive M applies uniformly to all n≥M and all exterior language words. A common witness w is existential for each such n,u,v.",
+      "scope_and_credit": "Definition 3.5 fixes M independently of the words and bridge length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bridge may change. The length n cannot change.",
+      "clause": "exact-replacement",
+      "conclusion": "The replacement z and combined word uzv belong to the language, with |z|=n.",
+      "definitions": "The required concatenation retains u and v and inserts exactly n letters.",
+      "dependencies": "List.length, List append and the fixed first-return obstruction.",
+      "hypotheses": "The original bridge trigger is the same one in Definition 3.5.",
+      "nonvacuity": "In the fixed witness, any such bridge forces the next 1 at a distance in (H,H+n+1], between successive powers of two H and 2H.",
+      "quantifiers": "For each qualifying n,u,v a replacement word z exists in the QFT predicate.",
+      "scope_and_credit": "Definition 3.5 specifies z ∈ B_n(X).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Failure of QFT rules out the empty carrier because all language antecedents there are vacuous.",
+      "clause": "existential-separation",
+      "conclusion": "An affirmative answer proves the frozen existential proposition.",
+      "definitions": "The target conjoins Definition 2.1 at N=2 with the negation of Definition 3.5 for the same X.",
+      "dependencies": "The in-file definitions and the pinned theorem powers_two_return_distance_example support this reading.",
+      "hypotheses": "The witness is in the two-sided finite-alphabet domain described above.",
+      "nonvacuity": "The return-distance construction has an explicit nonempty binary carrier.",
+      "quantifiers": "One subshift must satisfy both clauses simultaneously.",
+      "scope_and_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.3 in v1. Their Theorem 3.7 provides the other implication. TrureTuring supplies the affirmative witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23c6491405b3bc4806cdb2d474b6a0afc79b7fe973bacb407b0eaf6be826f80e",
+  "repository": "lean4human/L4H-20261208-045307-CA44-MeddaughStephensNeighborhoodTwoShadowing",
+  "reviewer_operation": "site-review-ORYpTYkMgoZVYs7VVN3vVPwvQz89U9HQYoPxunv5-2s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese texts encode the full existence question. Definition 2.1 is preserved by the strict pseudo-orbit bound, the fixed nonempty tracing set of size at most two, the initial diameter bound and approximation at every natural time. Definition 3.5 is preserved by the uniform threshold, contiguous nonempty language words, the common bridge and the exactly same length replacement. A compatible metric implements the compact metric convention of the paper. Theorem 3.7 is the known implication QFT → neighborhood two-shadowing, and the pinned affirmative example resolves the requested separation.",
+  "source_digest": "db41295173ae581eff72de7443bcba70f92cd64a08fff880915e8238393381cc",
+  "target_id": "proposition"
+}
